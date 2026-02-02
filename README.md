@@ -37,14 +37,15 @@
 4. **Install dependencies**
 
     ```bash
-    npx expo install expo-battery expo-camera
+    npx expo install expo-battery expo-camera react-native-safe-area-context expo-av
     ```
 
 5. **Run**
     ```bash
-    npx expo start
+    npx expo start --tunnel
     ```
 
+    Install "Expo Go" app on your phone and point it to the QR Code.
 
 ## Build an APK (Local build)
 

@@ -11,6 +11,6 @@ cd LockScreenApp
 cp ../LockScreen.js LockScreen.tsx
 cp ../App.js 'app/(tabs)/index.tsx'
 
-npx expo install expo-battery expo-camera
+npx expo install expo-battery expo-camera react-native-safe-area-context expo-av
 npx expo start --tunnel
 

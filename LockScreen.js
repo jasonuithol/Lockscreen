@@ -5,10 +5,17 @@ import {
   StyleSheet,
   TouchableOpacity,
   StatusBar,
-  SafeAreaView,
+  PixelRatio,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Battery from 'expo-battery';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+
+// Normalize font sizes to ignore system font scaling
+const normalize = (size: number) => {
+  const scale = PixelRatio.getFontScale();
+  return size / scale;
+};
 
 const LockScreen = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -42,7 +49,7 @@ const LockScreen = () => {
 
     getBatteryInfo();
     
-    // Poll battery info every 30 seconds instead of using listeners
+    // Poll battery info every 30 seconds
     const batteryInterval = setInterval(getBatteryInfo, 30000);
 
     return () => {
@@ -116,11 +123,11 @@ const LockScreen = () => {
         {/* Flashlight button */}
         <View style={styles.bottomContainer}>
           <TouchableOpacity
-            style={[styles.flashlightButton, flashlightOn && styles.flashlightButtonOn]}
+            style={[styles.controlButton, flashlightOn && styles.flashlightButtonOn]}
             onPress={toggleFlashlight}
           >
-            <Text style={styles.flashlightIcon}>🔦</Text>
-            <Text style={styles.flashlightText}>
+            <Text style={styles.buttonIcon}>🔦</Text>
+            <Text style={styles.buttonText}>
               {flashlightOn ? 'ON' : 'OFF'}
             </Text>
           </TouchableOpacity>
@@ -148,7 +155,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
     justifyContent: 'space-between',
     paddingVertical: 20,
-    marginTop: 200
   },
   centerContent: {
     flex: 1,
@@ -162,20 +168,20 @@ const styles = StyleSheet.create({
   },
   timeText: {
     color: '#FFFFFF',
-    fontSize: 96,
+    fontSize: normalize(96),
     fontWeight: '300',
     letterSpacing: -2,
   },
   ampmText: {
     color: '#FFFFFF',
-    fontSize: 24,
+    fontSize: normalize(24),
     fontWeight: '400',
     marginLeft: 8,
     marginTop: 20,
   },
   dateText: {
     color: '#FFFFFF',
-    fontSize: 28,
+    fontSize: normalize(28),
     fontWeight: '400',
     textAlign: 'center',
     marginTop: 16,
@@ -189,24 +195,29 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 2,
     borderColor: 'rgba(255, 255, 255, 0.2)',
-    marginBottom: 250,
+    marginBottom: 60,
+    minWidth: 200,
+    minHeight: 90,
   },
   batteryText: {
     color: '#FFFFFF',
-    fontSize: 48,
+    fontSize: normalize(48),
     fontWeight: '600',
     marginRight: 12,
+    includeFontPadding: false,
   },
   batteryIcon: {
-    fontSize: 40,
+    fontSize: normalize(40),
+    includeFontPadding: false,
   },
   bottomContainer: {
     alignItems: 'center',
     paddingBottom: 40,
   },
-  flashlightButton: {
+  controlButton: {
     width: 80,
     height: 80,
     borderRadius: 40,
@@ -220,12 +231,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 200, 0, 0.3)',
     borderColor: '#FFD700',
   },
-  flashlightIcon: {
-    fontSize: 32,
+  buttonIcon: {
+    fontSize: normalize(32),
   },
-  flashlightText: {
+  buttonText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: normalize(24),
     marginTop: 4,
     fontWeight: '600',
   },
